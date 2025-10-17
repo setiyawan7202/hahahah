@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Selamat Ulang Tahun</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #333;
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+    }
+    img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    img:hover {
+      transform: scale(1.05);
+    }
+    h1 {
+      font-size: 36px;
+      margin-top: 20px;
+      animation: fadeIn 2s ease-in-out infinite alternate;
+    }
+    p {
+      max-width: 600px;
+      margin-top: 10px;
+      color: #555;
+    }
+    @keyframes fadeIn {
+      0% {opacity: 0.4;}
+      100% {opacity: 1;}
+    }
+    /* Fullscreen overlay */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .overlay img {
+      width: 90%;
+      max-width: 800px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 30px;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img id="mainImage" src="gambar.jpg" alt="foto" />
+    <h1>SELAMAT ULANG TAHUN RAA</h1>
+    <p>Sehat Selalu Yahhh Manusia Langkahhh:>.</p>
+    <p>MAAF GAJELASS AHAHAHAHAH</p>
+  </div>
+
+  <!-- Fullscreen Image Overlay -->
+  <div class="overlay" id="overlay">
+    <button class="close-btn" id="closeBtn">×</button>
+    <img id="fullImage" src="" alt="Gambar Penuh" />
+  </div>
+
+  <script>
+    const mainImage = document.getElementById('mainImage');
+    const overlay = document.getElementById('overlay');
+    const fullImage = document.getElementById('fullImage');
+    const closeBtn = document.getElementById('closeBtn');
+
+    mainImage.addEventListener('click', () => {
+      fullImage.src = mainImage.src;
+      overlay.style.display = 'flex';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      overlay.style.display = 'none';
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
